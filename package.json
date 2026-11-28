@@ -1,0 +1,23 @@
+{
+  "name": "investor-jinni-rebuild",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Pay-per-lead real estate marketplace — a 2026 rebuild of Investor Jinni (React + Express + SQLite).",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c magenta,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "seed": "npm run seed -w server",
+    "test": "npm test -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
