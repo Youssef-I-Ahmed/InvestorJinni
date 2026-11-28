@@ -41,6 +41,7 @@ export default function Login() {
         <h1 className="text-xl font-semibold">Welcome back</h1>
         <p className="mt-1 text-sm text-muted-foreground">Sign in to continue to your dashboard</p>
 
+        {import.meta.env.DEV && (
         <div className="mt-5 rounded-lg border border-dashed border-primary/30 bg-primary/5 p-3">
           <p className="text-[11px] font-medium text-primary-glow">Demo accounts (password: demo1234)</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
@@ -59,6 +60,7 @@ export default function Login() {
             ))}
           </div>
         </div>
+        )}
 
         <form onSubmit={submit} className="mt-5 space-y-4" noValidate>
           <Field label="Email">

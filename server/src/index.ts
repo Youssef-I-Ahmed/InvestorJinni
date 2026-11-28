@@ -11,7 +11,9 @@ const dbFile = process.env.DB_FILE ?? join(here, "../data/jinni.db");
 const isNew = !existsSync(dbFile);
 
 const db = openDatabase(dbFile);
-if (isNew) {
+// Demo users have a published password: never seed them into a production database
+// unless SEED_DEMO=true is set on purpose.
+if (isNew && (process.env.NODE_ENV !== "production" || process.env.SEED_DEMO === "true")) {
   seed(db);
   console.log("Seeded a fresh demo database at", dbFile);
 }

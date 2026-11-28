@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import type { NextFunction, Request, RequestHandler, Response } from "express";
 import jwt from "jsonwebtoken";
 import { ZodError, type ZodTypeAny, type z } from "zod";
@@ -21,21 +22,20 @@ declare module "express-serve-static-core" {
 
 /**
  * Fail closed in production: a missing or weak secret would let anyone mint
- * tokens. The fallback only exists so `npm run dev` works with zero setup.
+ * tokens.
  */
 function resolveJwtSecret(): string {
   const secret = process.env.JWT_SECRET;
-  if (process.env.NODE_ENV === "production") {
-    if (!secret || secret.length < 32) throw new Error("JWT_SECRET must be set (32+ chars) in production");
-    return secret;
-  }
-  return secret ?? "local-dev-only-secret";
+  if (secret && secret.length >= 32) return secret;
+  if (process.env.NODE_ENV === "production") throw new Error("JWT_SECRET must be set (32+ chars) in production");
+  // Never a fixed fallback: local runs get a random per-process secret (sessions reset on restart).
+  return randomBytes(48).toString("hex");
 }
 
 export const JWT_SECRET = resolveJwtSecret();
 
 export function signToken(user: AuthUser): string {
-  return jwt.sign(user, JWT_SECRET, { expiresIn: "7d" });
+  return jwt.sign(user, JWT_SECRET, { algorithm: "HS256", expiresIn: "7d" });
 }
 
 export const requireAuth: RequestHandler = (req, _res, next) => {
@@ -43,7 +43,7 @@ export const requireAuth: RequestHandler = (req, _res, next) => {
   const token = header.startsWith("Bearer ") ? header.slice(7) : null;
   if (!token) return next(new HttpError(401, "Sign in required"));
   try {
-    const payload = jwt.verify(token, JWT_SECRET) as AuthUser;
+    const payload = jwt.verify(token, JWT_SECRET, { algorithms: ["HS256"] }) as AuthUser;
     req.user = { id: payload.id, role: payload.role };
     next();
   } catch {
