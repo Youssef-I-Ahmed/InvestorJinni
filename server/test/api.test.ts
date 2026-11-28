@@ -97,6 +97,8 @@ describe("marketplace purchase", () => {
     const lead = list.body.leads.find((l: { leadType: string }) => l.leadType === "exclusive");
     expect(lead).toBeDefined();
     expect(lead.phone).toBeUndefined();
+    expect(lead.ownerName).toBeUndefined();
+    expect(lead.streetPreview).not.toMatch(/\d|Oak|Maple|Cedar|Pine|Elm|Willow|Lakeview|Hillcrest|Sunset|Ridge|Magnolia|Birch/);
 
     const before = (await request(app).get("/api/auth/me").set("Authorization", `Bearer ${token}`)).body.user.jincoins;
     const buy = await request(app).post(`/api/leads/${lead.id}/purchase`).set("Authorization", `Bearer ${token}`);

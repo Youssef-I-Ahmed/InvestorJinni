@@ -60,7 +60,8 @@ export function marketplaceLead(l: LeadRow) {
     county: l.county,
     state: l.state,
     zip: l.zip,
-    streetPreview: l.address.replace(/^\d+\s*/, "•••• "),
+    // Never derive the preview from the raw address: only the street suffix survives.
+    streetPreview: `•••• •••• ${/\b(St|Ave|Dr|Ln|Ct|Rd|Blvd|Way|Pl)\.?$/i.exec(l.address)?.[1] ?? ""}`.trim(),
     ownerPreview: mask(l.owner_name.split(" ")[0] ?? "Owner"),
     propertyType: l.property_type,
     bedrooms: l.bedrooms,

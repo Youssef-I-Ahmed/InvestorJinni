@@ -19,7 +19,20 @@ declare module "express-serve-static-core" {
   }
 }
 
-export const JWT_SECRET = process.env.JWT_SECRET ?? "local-dev-only-secret";
+/**
+ * Fail closed in production: a missing or weak secret would let anyone mint
+ * tokens. The fallback only exists so `npm run dev` works with zero setup.
+ */
+function resolveJwtSecret(): string {
+  const secret = process.env.JWT_SECRET;
+  if (process.env.NODE_ENV === "production") {
+    if (!secret || secret.length < 32) throw new Error("JWT_SECRET must be set (32+ chars) in production");
+    return secret;
+  }
+  return secret ?? "local-dev-only-secret";
+}
+
+export const JWT_SECRET = resolveJwtSecret();
 
 export function signToken(user: AuthUser): string {
   return jwt.sign(user, JWT_SECRET, { expiresIn: "7d" });
