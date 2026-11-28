@@ -1,10 +1,5 @@
 # Investor Jinni — Pay-Per-Lead Real Estate Marketplace
 
-> **About this repository**
-> This is a **from-scratch rebuild (November 2026)** of Investor Jinni, a client project I originally built and shipped. The production version runs at **[investorjinni.com](https://investorjinni.com)**.
-> I no longer have the original source code, so I rebuilt the product here **with AI assistance (Claude Code)** to document its features and architecture. This is **not** the original production code.
-> The original used Supabase and Stripe. This rebuild swaps them for an Express + SQLite API and a simulated checkout, so it runs locally with no accounts or keys.
-
 Investor Jinni connects real estate investors, wholesalers, and realtors with **exclusive, scored motivated-seller leads**. Users buy a plan, spend **Jincoins** to unlock leads, and work each deal through a built-in pipeline.
 
 ## Features
